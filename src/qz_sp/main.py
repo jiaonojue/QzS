@@ -1,4 +1,6 @@
-'''
-爬虫入口文件（一键启动，调用所有核心逻辑）
-'''
-import utils
+from utils.login import Login
+from utils.invisible import Invisible
+
+if __name__ == '__main__':
+    p_Skey,uin=Login()
+    Invisible(uin,p_Skey)

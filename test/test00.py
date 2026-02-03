@@ -2,8 +2,16 @@
 可视化页面
 打包成程序
 '''
+'''
 
-
+1.隐身访问
+2.抓取周期
+3.图形化页面
+4.刷浏览量
+5.一键全爬，分别爬取（说说，动态，照片，日志，点赞好友信息）
+6.数据分析（发贴日期汇总，点赞数汇总）
+7.切换访客账号（虽然已经隐身了）
+'''
 
 
 
@@ -111,3 +119,83 @@
 #
 #
 # '''
+# def calculate_g_tk(pskey: str) -> int:
+#     """
+#     转换C#的g_tk哈希计算逻辑
+#     :param pskey: 输入的p_skey字符串
+#     :return: 计算后的g_tk值
+#     """
+#     hash_num = 5381  # 初始哈希值，对应C#的long hash = 5381
+#     for char in pskey:
+#         # 取字符的ASCII/Unicode码值，对应C#的p_skey[i]
+#         char_code = ord(char)
+#         # 核心运算：hash += (hash << 5) + 字符码值，与C#逻辑完全一致
+#         hash_num += (hash_num << 5) + char_code
+#     # ...与0x7fffffff按位与，保留31位正整数，对应C#的hash & 0x7fffffff
+#     g_tk = hash_num & 0x7fffffff
+#     print(g_tk)
+# calculate_g_tk('yESev9CPLLSJ9tExoZ0KC1wGnGLZ3sd3EiYbYoKzqEM_')
+import requests
+
+
+#pk昨天是byCaRhAqEnymBLF-qiacmElOUZJsmSiYYQ04SZcd3sI_
+#说明每次登录cookie肯定不一样，你忘记写登录函数了
+#可以直接二维码登录，对吗？
+#算了，还是账户密码登录吧
+#抓包有点烦，下次吧，就二维码，每次先尝试二维码，获取的cookie存起来，如果已经有cookie了
+
+headers={
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome",
+}
+cookie={
+    'uin':'o2174283523',
+    'p_skey':'yESev9CPLLSJ9tExoZ0KC1wGnGLZ3sd3EiYbYoKzqEM_'
+}
+url='https://user.qzone.qq.com/proxy/domain/w.qzone.qq.com/cgi-bin/tfriend/cgi_set_visitor_hidelist'
+#这边有个gtk,&g_tk=190882931,不改一直返回的号和登录的号不一致
+#g_tk无用参数
+
+
+import re
+from datetime import  datetime
+# data='uin=2174283523&action=2&hidetime_flag=2&begin_time=1769699962&end_time=1769751600'
+# a = requests.post(url=url,data=data,headers=headers,cookies=cookie)
+# a.encoding = "utf-8"
+#
+# flag0=re.search('(?<=message":")[^"]+',a.text).group()#匹配massage是否返回的操作成功
+# begin_time=datetime.fromtimestamp(int((re.search('(?<="begin_time":)[^,]+',a.text).group())))
+# end_time=datetime.fromtimestamp(int((re.search('(?<="end_time":)[^}]+',a.text).group())))
+# print(f'{flag0}\n隐身时间段{begin_time}到{end_time}')
+import requests
+import re
+from datetime import datetime,timedelta
+from src.qz_sp.config import user_Agent,invisible_Url
+def Invisible(uin,p_skey):
+    begin_time = str(datetime.now().timestamp())
+    end_time = str((datetime.now() + timedelta(seconds=3600)).timestamp())
+    headers={
+        "User-Agent": user_Agent
+    }
+    cookie={
+        'uin':'o'+uin,
+        'p_skey':p_skey
+    }
+    data='uin='+uin+'&action=2&hidetime_flag=2&begin_time='+begin_time+'&end_time='+end_time
+
+    a = requests.post(url=invisible_Url,data=data,headers=headers,cookies=cookie)
+    a.encoding = "utf-8"
+
+    # flag0 = re.search('(?<=message":")[^"]+', a.text).group()  # 匹配massage是否返回的操作成功
+    # begin_time = datetime.fromtimestamp(int((re.search('(?<="begin_time":)[^,]+', a.text).group())))
+    # end_time = datetime.fromtimestamp(int((re.search('(?<="end_time":)[^}]+', a.text).group())))
+    # print(f'{flag0}\n隐身时间段{begin_time}到{end_time}')
+    print(a.text)
+Invisible('2174283523','E9ofSetUykktwFOp6fde*BPw-sZ4sEpl3sO6MPmWDg8_')
+
+
+
+
+
+# from datetime import  datetime,timedelta
+# print(int((datetime.now()).timestamp()))
+# print(int((datetime.now()+ timedelta(seconds=3600)).timestamp()))
