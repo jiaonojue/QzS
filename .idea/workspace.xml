@@ -5,14 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正">
-      <change afterPath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/person.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/数据分析和前端和Web可以参考我fork的仓库QQZoneMood" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/qz00.py" beforeDir="false" afterPath="$PROJECT_DIR$/test/qz00.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/test00.py" beforeDir="false" afterPath="$PROJECT_DIR$/test/test00.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,7 +95,7 @@
       <updated>1770115224877</updated>
       <workItem from="1770115225887" duration="7224000" />
       <workItem from="1770122898833" duration="3012000" />
-      <workItem from="1770125939677" duration="13421000" />
+      <workItem from="1770125939677" duration="15602000" />
     </task>
     <task id="LOCAL-00001" summary="1">
       <option name="closed" value="true" />
@@ -167,7 +161,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770130340867</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="修正">
+      <option name="closed" value="true" />
+      <created>1770141347237</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1770141347237</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -179,7 +181,7 @@
     <option name="LAST_COMMIT_MESSAGE" value="修正" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/QzS$main.coverage" NAME="main 覆盖结果" MODIFIED="1770129874840" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp" />
+    <SUITE FILE_PATH="coverage/QzS$main.coverage" NAME="main 覆盖结果" MODIFIED="1770141378763" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp" />
     <SUITE FILE_PATH="coverage/QzS$qz00.coverage" NAME="qz00 覆盖结果" MODIFIED="1770126568718" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
     <SUITE FILE_PATH="coverage/QzS$login.coverage" NAME="login 覆盖结果" MODIFIED="1770126340168" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp/utils" />
     <SUITE FILE_PATH="coverage/QzS$test00.coverage" NAME="test00 覆盖结果" MODIFIED="1770129861346" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
