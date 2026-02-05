@@ -203,8 +203,51 @@
 
 
 
+'''
+总结一下吧，先把个人资料扒下来存储到个人资料那个文件夹，这是一个单独的Python脚本，不需要多次执行，
+每个markdown文档最上面是个人信息，然后先爬取发帖时间，接着把帖子内容给扒下来，帖子内容里把emoji请求下载到相册文件，
+然后在帖子内部调用，之后把这个帖子的几张图片，视频下载到相册所有动态图片，同样添加到帖子内容里面，
+然后就是读取浏览次数和点赞那一整行，把点赞列表建立一个字典存储到json文件，同时把浏览和点赞人数添加到图片下面的markdown文档里面，
+然后再把所有的single reply爬下来，逐条生成到markdown文件里面，并且存储一个字典到评论点json文件，
+这两个json文件可以用来数据分析谁一直在关注谁评论最多之类的
+'''
 
 
+<div style="display: flex; align-items: center; gap: 12px;">
+  <img src="../../ProfileInfo/Avatar.png" alt="Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+  <div>
+    <span style='font-size:17px'>masterNum</span>#1
+    <br>
+    <span style="color: #999; font-size: 14px;">postTime</span>#2
+  </div>
+</div>
+
+## 结束了![e401182](../../Album/emoji/e401182.gif)<br>终于。。终于。。可以。。睡觉去了。。。![e400874](../../Album/emoji/e400874.gif)#3
+
+
+![1770069136psc1](../../Album/allFeedPic/pime+psci.png)#4
+![1770069136psc2](../../Album/allFeedPic/ptime+psci.png)#5
+#### <br><br>浏览255次<br><br>小爷张心豪、徐恩平、邵宇、蔡亦杰、邵淼、你别总灰萌萌、当少爷好累、月亮不睡我要睡、Mickey、Mr.bc、小梁娃、会是个好梦、！？、晓何 才露ʌ、ai!、雪清玉瘦、伏愚子、、是华华呀.、🫵等30人觉得很赞 #6
+
+<div style="display: flex; align-items: center; gap: 12px;">
+  <img src="../../Album/allCommen/com1Num.png" alt="com1Num" style="width: 30px; height: 30px; border-radius: 50%;">#7
+  <div>
+    <span style='font-size:17px'>forevermore  :寄来喝点</span>
+    <br>
+    <span style="color: #999; font-size: 14px;">c1Time</span>#8
+  </div>
+</div>
+
+<br>#9
+
+<div style="display: flex; align-items: center; gap: 12px;">
+  <img src="../../ProfileInfo/Avatar.png" alt="Avatar" style="width: 30px; height: 30px; border-radius: 50%;">
+  <div>
+    <span style='font-size:17px'>com2Id</span> <span style="color: #999; font-size: 14px;"> 回复 </span> <span style='font-size:17px'>com3Id :</span> <img src="../../Album/emoji/e10426.gif" alt="e10426">#10
+    <br>
+    <span style="color: #999; font-size: 14px;">c2Time</span>#11
+  </div>
+</div>
 
 
 

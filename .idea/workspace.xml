@@ -5,8 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正">
+      <change afterPath="$PROJECT_DIR$/data/outputs/0号样例ID(备注例子+12345678)/ProfileInfo/Avatar.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/fw1.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/testqz_feeds.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/outputs/0号样例ID(备注例子+12345678)/Feed/20260204/pic1.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/data/outputs/0号样例ID(备注例子+12345678)/Feed/20260208/fw1.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/outputs/0号样例ID(备注例子+12345678)/Feed/20260204/pic2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/outputs/0号样例ID(备注例子+12345678)/Profile Info/Avatar.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/outputs/0号样例ID(备注例子+12345678)/Profile Info/person.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/outputs/0号样例ID(备注例子+12345678)/ProfileInfo/person.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/test00.py" beforeDir="false" afterPath="$PROJECT_DIR$/test/test00.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,19 +64,22 @@
     &quot;Python.main.executor&quot;: &quot;Run&quot;,
     &quot;Python.qz00.executor&quot;: &quot;Run&quot;,
     &quot;Python.test00.executor&quot;: &quot;Run&quot;,
+    &quot;Python.testqz_feeds.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/jueding/Desktop/2/QZod/qzs/src/qz_sp/utils&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/jueding/Desktop/2/QZod/qzs/test&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.tabs&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\jueding\Desktop\2\QZod\qzs\test" />
       <recent name="C:\Users\jueding\Desktop\2\QZod\qzs\src\qz_sp\utils" />
       <recent name="C:\Users\jueding\Desktop\2\QZod\qzs\src" />
     </key>
@@ -95,7 +106,13 @@
       <updated>1770115224877</updated>
       <workItem from="1770115225887" duration="7224000" />
       <workItem from="1770122898833" duration="3012000" />
-      <workItem from="1770125939677" duration="16525000" />
+      <workItem from="1770125939677" duration="16601000" />
+      <workItem from="1770183557682" duration="124000" />
+      <workItem from="1770276378745" duration="14005000" />
+      <workItem from="1770295717881" duration="684000" />
+      <workItem from="1770296414537" duration="104000" />
+      <workItem from="1770296533144" duration="3506000" />
+      <workItem from="1770309689286" duration="5387000" />
     </task>
     <task id="LOCAL-00001" summary="1">
       <option name="closed" value="true" />
@@ -177,7 +194,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770143550073</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="修正">
+      <option name="closed" value="true" />
+      <created>1770144885638</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1770144885638</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -191,6 +216,7 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/QzS$main.coverage" NAME="main 覆盖结果" MODIFIED="1770141378763" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp" />
     <SUITE FILE_PATH="coverage/QzS$qz00.coverage" NAME="qz00 覆盖结果" MODIFIED="1770126568718" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
+    <SUITE FILE_PATH="coverage/QzS$testqz_feeds.coverage" NAME="testqz_feeds 覆盖结果" MODIFIED="1770312651537" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
     <SUITE FILE_PATH="coverage/QzS$login.coverage" NAME="login 覆盖结果" MODIFIED="1770126340168" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp/utils" />
     <SUITE FILE_PATH="coverage/QzS$test00.coverage" NAME="test00 覆盖结果" MODIFIED="1770129861346" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
   </component>
