@@ -1,10 +1,9 @@
-
 import requests
 import matplotlib.pyplot as plt
 from io import BytesIO
 import re
 import time
-from src.qz_sp.config import user_Agent,qrurl,loginreferer,check_Sig_Referer,check_Sig_Cookie
+from src.qz_sp.config import user_Agent,qrurl,loginreferer,nor_Referer,check_Sig_Cookie
 
 def ptqrToken(qrsig):
     n,i,e = len(qrsig),0,0
@@ -56,7 +55,7 @@ def get_P_skey(ptsigx,uin):
     check_Sig_Url='https://ptlogin2.qzone.qq.com/check_sig?&uin='+str(uin)+'&ptsigx='+str(ptsigx)+'&s_url=https://qzs.qq.com/qzone/v5/loginsucc.html?para=izone&aid=549000912&daid=5&j_later=0'
     check_Sig_Header={
         'User-Agent': user_Agent,
-        'Referer': check_Sig_Referer,
+        'Referer': nor_Referer,
     }
     check_Sig_request=requests.get(check_Sig_Url,headers=check_Sig_Header,cookies=check_Sig_Cookie,allow_redirects=False)
     p_skey=re.search('(?<=p_skey=)[^;]+',check_Sig_request.headers.get('Set-Cookie', ''))

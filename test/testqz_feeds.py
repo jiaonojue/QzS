@@ -69,41 +69,50 @@ Sec-Fetch-Dest: iframe
 Referer: https://qq.com
 """
 
+from src.qz_sp.config import nor_Referer,user_Agent,constellation_map,zodiacs,blood_type_map,marriage_status_map
 
 from lxml import etree
 import requests
-user_Agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36"
-Referer='https://qq.com'
-header={
-    'User-Agent': user_Agent,
-    'Referer': Referer,
-}
-cookie={
-    'p_skey':'9evkJrl62X8qh7zI2rle1jXtqZMDhII3*zsuDqXZrkk_',
-    'uin':'o2174283523'
+def contSp(P_skey,myUin,othUin):#返回的第一行是备注名，接下去全是content
+    header={
+        'User-Agent': user_Agent,
+        'Referer': nor_Referer,
+    }
+    cookie={
+        'p_skey':P_skey,
+        'uin':'o'+myUin
 
-}
-url='https://user.qzone.qq.com/proxy/domain/ic2.qzone.qq.com/cgi-bin/feeds/feeds_html_module?i_uin=2241929627&i_login_uin=2174283523&MORE_FEEDS_CGI=http://ic2.s8.qzone.qq.com/cgi-bin/feeds/feeds_html_act_all'
-fir_Feeds=requests.get(url,headers=header,cookies=cookie)
-fir_Feeds.encoding = 'utf-8'  # 避免中文乱码
+    }
+    url='https://user.qzone.qq.com/proxy/domain/ic2.qzone.qq.com/cgi-bin/feeds/feeds_html_module?i_uin='+othUin+'&i_login_uin='+myUin+'&MORE_FEEDS_CGI=http://ic2.s8.qzone.qq.com/cgi-bin/feeds/feeds_html_act_all'
+    fir_Feeds=requests.get(url,headers=header,cookies=cookie)
+    fir_Feeds.encoding = 'utf-8'  # 避免中文乱码
+    feed_Html=etree.HTML(fir_Feeds.text)
+    note=feed_Html.xpath('//*[@id="fct_2241929627_311_0_1770392236_0_1"]/div[1]/div[4]/div[1]/a/text()')[0]
+    # con1=feed_Html.xpath("//*[contains(@class, 'ui-mr8')]/text()")
+    # ---->[' 11:26', '昨天 17:41', '昨天 00:08', '前天 13:05', '前天 05:52', '2月2日 23:42', '2月1日 01:27', '1月31日 00:05', '1月30日 07:51', '1月29日 23:06']
 
-feed_Html=etree.HTML(fir_Feeds.text)
-# con1=feed_Html.xpath("//*[contains(@class, 'ui-mr8')]/text()")
-# ---->[' 11:26', '昨天 17:41', '昨天 00:08', '前天 13:05', '前天 05:52', '2月2日 23:42', '2月1日 01:27', '1月31日 00:05', '1月30日 07:51', '1月29日 23:06']
-
-#内容 //*[@id="feed_2241929627_311_0_1770095159_0_1"]/div[1]
-#图片 //*[@id="hex_2241929627_311_0_1770095159_0_1"]/div/div/div[2]/a/img
-#浏览数 //*[@id="fct_2241929627_311_0_1770095159_0_1"]/div[3]/div[1]/a
-#点赞 //*[@id="fct_2241929627_311_0_1770095159_0_1"]/div[3]/div[3]/div[2]
-#先提取所有时间，在转换成时间戳，然后根据相对路径匹配动态内容和图片
+    #内容 //*[@id="feed_2241929627_311_0_1770095159_0_1"]/div[1]
+    #图片 //*[@id="hex_2241929627_311_0_1770095159_0_1"]/div/div/div[2]/a/img
+    #浏览数 //*[@id="fct_2241929627_311_0_1770095159_0_1"]/div[3]/div[1]/a
+    #点赞 //*[@id="fct_2241929627_311_0_1770095159_0_1"]/div[3]/div[3]/div[2]
+    #先提取所有时间，在转换成时间戳，然后根据相对路径匹配动态内容和图片
 
 
-#不对不对，这里有整个页面的时间，host_home_feeds，然后f-single f-s-s里面是每个帖子
-#['fct_2241929627_311_0_1770261983_0_1', 'fct_2241929627_311_0_1770198060_0_1', 'fct_2241929627_311_0_1770134900_0_1', 'fct_2241929627_311_0_1770095159_0_1', 'fct_2241929627_311_0_1770069136_0_1', 'fct_2241929627_311_0_1770046965_0_1', 'fct_2241929627_311_0_1769880454_0_1', 'fct_2241929627_311_0_1769789156_0_1', 'fct_2241929627_311_0_1769730673_0_1', 'fct_2241929627_311_0_1769699176_0_1']
-thread=[i.replace("fct", "") for i in feed_Html.xpath('//*[@id="host_home_feeds"]/li/@id') if i]
-for n in thread:
-    con=''.join(feed_Html.xpath(f'//*[@id="feed{n}"]/div[1]/text()')).replace('\u200b', '<br>')#提取的是fct_2211,con要的是feed_2241
-    print(con,'\n')
+    #不对不对，这里有整个页面的时间，host_home_feeds，然后f-single f-s-s里面是每个帖子
+    #['fct_2241929627_311_0_1770261983_0_1', 'fct_2241929627_311_0_1770198060_0_1', 'fct_2241929627_311_0_1770134900_0_1', 'fct_2241929627_311_0_1770095159_0_1', 'fct_2241929627_311_0_1770069136_0_1', 'fct_2241929627_311_0_1770046965_0_1', 'fct_2241929627_311_0_1769880454_0_1', 'fct_2241929627_311_0_1769789156_0_1', 'fct_2241929627_311_0_1769730673_0_1', 'fct_2241929627_311_0_1769699176_0_1']
+    thread=[i.replace("fct", "") for i in feed_Html.xpath('//*[@id="host_home_feeds"]/li/@id') if i]
+    for n in thread:
+        con=''.join(feed_Html.xpath(f'//*[@id="feed{n}"]/div[1]/text()')).replace('\u200b', '<br>')#提取的是fct_2211,con要的是feed_2241
+        print(con,'\n')
 
-#因为有emoji,所以要不就直接用md格式保存吧
-#那个md格式见test000.py
+    #因为有emoji,所以要不就直接用md格式保存吧
+    #那个md格式见test000.py
+    #工作流出问题了，应该先把数据爬下来再整理成可见格式
+    #s=json.dumps(x, indent=2,ensure_ascii=False)
+
+    #爬到的文件有修改就新建一个文件，不要原地修改
+if __name__=='__main__':
+    P_skey='kQZ*r1XOKWanK-h3Qo3MkkPyihHT1SWOAp27VzNs6Ho_'
+    myUin='2174283523'
+    othUin='2241929627'
+    contSp(P_skey, myUin, othUin)

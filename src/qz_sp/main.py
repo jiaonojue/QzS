@@ -11,7 +11,15 @@
 
 from utils.login import Login
 from utils.invisible import Invisible
+from utils.cre_File import  basic_CreFile,cre_PersonJson
+from utils.qz_feeds import  contSp,proSp
+
 
 if __name__ == '__main__':
-    p_Skey,uin=Login()
-    Invisible(uin,p_Skey)
+    othUin='2241929627'#这边之后改成input
+    p_Skey,myUin=Login()
+    Invisible(myUin,p_Skey)
+    note=contSp(p_Skey, myUin, othUin)
+    profile=proSp(p_Skey, myUin, othUin)
+    fil_Path=basic_CreFile(myUin,profile['QQ名'],note)
+    cre_PersonJson(profile,fil_Path['ProfileInfo'])
