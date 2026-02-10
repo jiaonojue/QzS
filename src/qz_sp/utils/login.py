@@ -45,7 +45,7 @@ def qrLogin(qrsig):
         resp=re.search('[\u4e00-\u9fa5]+',loginRequest.text).group() if re.search('[\u4e00-\u9fa5]+',loginRequest.text) else "未知状态"
         print(f'第{t}次尝试',resp)
         t+=1
-        time.sleep(3)
+        time.sleep(2)
     print(f'通过{t-1}次尝试登录成功')
     ptsigx=re.search('(?<=ptsigx=)[^&]+',loginRequest.text).group()
     uin=re.search('(?<=uin=)[^&]+',loginRequest.text).group()
@@ -69,7 +69,7 @@ def Login():
     qrsig=QR()#展示qr并存储qrsig
     ptsigx,uin=qrLogin(qrsig)#登陆状态确认，返回qtsigx
     p_Skey=get_P_skey(ptsigx,uin)
-    print('已获取必要参数',p_Skey,uin,'待删除')
+    print('已通过 扫码 获取必要参数',p_Skey,uin,'待删除')
     cre_PU(uin, p_Skey)
     return p_Skey,uin
 
@@ -81,7 +81,7 @@ def memory_Login():
             puCont=f.readlines()#readlines()方法会一次性读取文件所有行并移动文件指针到末尾
             uin=puCont[0].strip()
             p_Skey=puCont[-1].strip()
-            print('已尝试获取pu文件', p_Skey, uin, '待删除')
+            print('已尝试 获取pu文件', p_Skey, uin, '待删除')
             return p_Skey,uin#可能登不上是过期的
     else:
         Login()

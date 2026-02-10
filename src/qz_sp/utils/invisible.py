@@ -22,7 +22,7 @@ def Invisible(uin,p_skey):
         if flag0 == '操作成功':
             begin_time = datetime.fromtimestamp(int((re.search('(?<="begin_time":)[^,]+', a.text).group())))
             end_time = datetime.fromtimestamp(int((re.search('(?<="end_time":)[^}]+', a.text).group())))
-            print(f'{flag0}\n隐身时间段{begin_time}到{end_time}')
+            print(f'{flag0}，隐身时间段{begin_time}到{end_time}')
             return 1
         elif flag0 == '请先登录':
             print('uin和p_Skty已过期')

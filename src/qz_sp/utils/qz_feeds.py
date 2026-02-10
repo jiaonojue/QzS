@@ -56,8 +56,8 @@ def proSp(P_skey,myUin,othUin):
         '邮箱地址':profileData['mailaddr'],
         '工作经历':profileData['qzworkexp'],
         '学习经历':profileData['qzeduexp'],
-        '记录日期':str(datetime.now()),
     }
+    print('已成功获取 最新个人信息')
     return profile
 
 
@@ -81,6 +81,7 @@ def contSp(P_skey, myUin, othUin):  # 返回的第一行是备注名，接下去
     for n in thread:
         con=''.join(feed_Html.xpath(f'//*[@id="feed{n}"]/div[1]/text()')).replace('\u200b', '<br>')#提取的是fct_2211,con要的是feed_2241
         print(con,'\n')
+    print('已成功获取 动态内容')
     return note
 
 
