@@ -84,7 +84,9 @@ def memory_Login():
             print('已尝试 获取pu文件', p_Skey, uin, '待删除')
             return p_Skey,uin#可能登不上是过期的
     else:
-        Login()
+        print('未找到本地参数')
+        p_Skey,uin=Login()
+        return p_Skey,uin
 
 
 
