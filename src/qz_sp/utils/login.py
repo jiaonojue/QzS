@@ -1,9 +1,13 @@
 import requests
-import matplotlib.pyplot as plt
 from io import BytesIO
 import re
+import os
 import time
-from src.qz_sp.config import user_Agent,qrurl,loginreferer,nor_Referer,check_Sig_Cookie
+
+from matplotlib import pyplot as plt
+
+from src.qz_sp.config import user_Agent,qrurl,loginreferer,nor_Referer,check_Sig_Cookie,pu_Root
+from .cre_File import  cre_PU
 
 def ptqrToken(qrsig):
     n,i,e = len(qrsig),0,0
@@ -23,7 +27,7 @@ def QR():
     qrsig=str(re.search(r'(?<=qrsig=)[^;]+',ansHeader).group())
     return qrsig
 
-def qrlogin(qrsig):
+def qrLogin(qrsig):
     ptqrtoken1 = ptqrToken(qrsig)
     loginurl='https://xui.ptlogin2.qq.com/ssl/ptqrlogin?u1=https://qzs.qzone.qq.com/qzone/v5/loginsucc.html?para=izone&ptqrtoken='+str(ptqrtoken1)+'&ptredirect=0&h=1&t=1&g=1&from_ui=1&aid=549000912&daid=5&'
     loginheader={
@@ -63,9 +67,24 @@ def get_P_skey(ptsigx,uin):
 
 def Login():
     qrsig=QR()#展示qr并存储qrsig
-    ptsigx,uin=qrlogin(qrsig)#登陆状态确认，返回qtsigx
+    ptsigx,uin=qrLogin(qrsig)#登陆状态确认，返回qtsigx
     p_Skey=get_P_skey(ptsigx,uin)
     print('已获取必要参数',p_Skey,uin,'待删除')
+    cre_PU(uin, p_Skey)
     return p_Skey,uin
+
+#是否选择上次账号（uin）登录，（这一句话到时候打印出来，现在先不写默认在扫码前尝试，以后择时登录分支）如果选择记忆登录会用此文件数据尝试登录，登不上再提示扫码
+#路径依旧是main的相对路径
+def memory_Login():
+    if os.path.exists(pu_Root) and os.path.getsize(pu_Root) > 0:
+        with open(pu_Root,'r',encoding='utf-8') as f:
+            puCont=f.readlines()#readlines()方法会一次性读取文件所有行并移动文件指针到末尾
+            uin=puCont[0].strip()
+            p_Skey=puCont[-1].strip()
+            print('已尝试获取pu文件', p_Skey, uin, '待删除')
+            return p_Skey,uin#可能登不上是过期的
+    else:
+        Login()
+
 
 

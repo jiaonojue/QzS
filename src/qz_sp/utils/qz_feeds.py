@@ -32,11 +32,11 @@ def proSp(P_skey,myUin,othUin):
     profile={
         'QQ名':profileData['nickname'],
         '性别':'男' if profileData['sex']==1 else '女' if profileData.get('sex') == 0 else '未知',
-        '年龄':profileData['age'] if profileData['age'] !=0 else '保密',
-        '生日年份':profileData['birthyear'] if profileData['birthyear'] !=0 else '保密',
+        '年龄':str(profileData['age']) if profileData['age'] !=0 else '保密',
+        '生日年份':str(profileData['birthyear']) if profileData['birthyear'] !=0 else '保密',
         '生日':profileData['birthday'],
-        '生肖':zodiacs[(profileData['age'])%12] if profileData['age'] else '',
-        '星座':constellation_map[profileData['constellation']],
+        '生肖':zodiacs[(profileData['birthyear'])%12] if profileData['age'] else '',
+        '星座':constellation_map[profileData['constellation']+1],
         '现居国家':profileData['country'],
         '现居省份':profileData['province'],
         '现居城市':profileData['city'],
@@ -45,7 +45,7 @@ def proSp(P_skey,myUin,othUin):
         '家乡城市':profileData['hc'],
         '血型':blood_type_map[int(profileData['bloodtype'])] if profileData['bloodtype'] else '',
         '更新时间':(datetime.fromtimestamp(profileData['ptimestamp'])).strftime("%Y-%m-%d %H-%M-%S") if profileData['ptimestamp'] else '',
-        'ID':profileData['uin'],
+        'ID':str(profileData['uin']),
         '婚姻状况':marriage_status_map[int(profileData['marriage'])] if profileData['marriage'] else '',
         '空间签名':profileData['desc'],
         '个性签名':profileData['signature'],
@@ -56,7 +56,7 @@ def proSp(P_skey,myUin,othUin):
         '邮箱地址':profileData['mailaddr'],
         '工作经历':profileData['qzworkexp'],
         '学习经历':profileData['qzeduexp'],
-
+        '记录日期':str(datetime.now()),
     }
     return profile
 
@@ -75,8 +75,9 @@ def contSp(P_skey, myUin, othUin):  # 返回的第一行是备注名，接下去
     fir_Feeds = requests.get(url, headers=header, cookies=cookie)
     fir_Feeds.encoding = 'utf-8'  # 避免中文乱码
     feed_Html = etree.HTML(fir_Feeds.text)
-    note=feed_Html.xpath('//*[@id="fct_2241929627_311_0_1770392236_0_1"]/div[1]/div[4]/div[1]/a/text()')[0]
-    thread=[i.replace("fct", "") for i in feed_Html.xpath('//*[@id="host_home_feeds"]/li/@id') if i]
+    fct_TimeTag=feed_Html.xpath('//*[@id="host_home_feeds"]/li/@id')
+    note=feed_Html.xpath(f'//*[@id="{fct_TimeTag[0]}"]/div[1]/div[4]/div[1]/a/text()')[0]
+    thread=[i.replace("fct", "") for i in fct_TimeTag if i]
     for n in thread:
         con=''.join(feed_Html.xpath(f'//*[@id="feed{n}"]/div[1]/text()')).replace('\u200b', '<br>')#提取的是fct_2211,con要的是feed_2241
         print(con,'\n')
