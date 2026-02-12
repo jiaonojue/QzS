@@ -1,5 +1,5 @@
 <div style="display: flex; align-items: center; gap: 12px;">
-  <img src="../../ProfileInfo/Avatar.png" alt="Avatar" style="width: 50px; height: 50px; border-radius: 50%;">
+  <img src="../../ProfileInfo/Avatar.png" alt="Avatar" style="border-radius: 50%;">
   <div>
     <span style='font-size:17px'>ZCZ</span>
     <br>
@@ -10,9 +10,9 @@
 ## 结束了![e401182](../../Album/emoji/e401182.gif)<br>终于。。终于。。可以。。睡觉去了。。。![e400874](../../Album/emoji/e400874.gif)
 
 
-![1770069136psc1](../../Album/allFeedPic/1770069136psc1.png)
-![1770069136psc2](../../Album/allFeedPic/1770069136psc2.png)
-#### <br><br>浏览255次<br><br>淼、你别总灰萌萌、当少爷好累、月亮不睡我要睡、Mickey、Mr.bc、小梁娃、会是个好梦、！？、晓何 才露ʌ、ai!、雪清玉瘦、伏愚子、、是华华呀.、🫵等30人觉得很赞
+![1770069136psc1](../../Album/allFeedPic/1770069136psc1.png)<br><br>
+![1770069136psc2](../../Album/allFeedPic/1770069136psc2.png)<br><br>
+#### 浏览255次<br><br>淼、你别总灰萌萌、当少爷好累、月亮不睡我要睡、Mickey、Mr.bc、小梁娃、会是个好梦、！？、晓何 才露ʌ、ai!、雪清玉瘦、伏愚子、、是华华呀.、🫵等30人觉得很赞
 
 <div style="display: flex; align-items: center; gap: 12px;">
   <img src="../../Album/allCommen/2909373630.png" alt="2909373630" style="width: 30px; height: 30px; border-radius: 50%;">

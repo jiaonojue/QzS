@@ -6,6 +6,7 @@ from datetime import datetime
 from lxml import etree
 import requests
 
+
 def calculate_g_tk(P_skey: str) -> int:
     hash_num = 5381
     for char in P_skey:
@@ -13,6 +14,17 @@ def calculate_g_tk(P_skey: str) -> int:
         hash_num += (hash_num << 5) + char_code
     g_tk = hash_num & 0x7fffffff
     return g_tk
+
+def avatarSP(othUin):
+    url='https://qlogo4.store.qq.com/qzone/'+othUin+'/'+othUin+'/100'
+    cookie={}
+    headers={
+        'referer':nor_Referer,
+        'user-agent':user_Agent,
+    }
+    imgReq=requests.get(url,cookies=cookie,headers=headers)
+    return imgReq.content
+
 
 def proSp(P_skey,myUin,othUin):
     header={

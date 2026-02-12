@@ -2,6 +2,7 @@ import os
 import json
 from src.qz_sp.config import pu_Root
 from datetime import datetime
+
 def basic_CreFile(masterID,name,note=''): #这边的主人是只你要查看的人
     fil_Root='../../data/outputs/'+name+'('+note+'+'+masterID+')'#上层目录要从main的位置开始往上
     fil_Path={
@@ -35,14 +36,37 @@ def cre_PersonJson(profile:dict,ProfileInfo):
                     print('个人信息 更新成功')
 
             else:
-                print('个人信息 已校验，本次无需更新')
+                print('个人信息 已校验,本次无需更新')
             return 1
-    else:
+    else:#不存在就创建json文件
         with open(ProfileInfo + '/person.json', 'a', encoding='utf-8') as e:
             json.dump(profile, e, ensure_ascii=False, indent=4)
         with open(f'{ProfileInfo}/person(First_recorded_on_{datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}).json', 'a', encoding='utf-8') as g:
             json.dump(profile, g, ensure_ascii=False, indent=4)
         print('个人信息 创建成功')
+    return 1
+
+def cre_Avatar(imgdata,ProfileInfo):
+    if os.path.exists(ProfileInfo+'/Avatar.jfif') and os.path.getsize(ProfileInfo+'/Avatar.jfif') > 0:
+        with open(ProfileInfo+'/Avatar.jfif','rb') as f:#wb如果父级目录存在,但文件本身不存在,自动创建这个空文件
+            lastAvatar=f.read()
+            if lastAvatar!=imgdata:
+                print('头像 需要更新')
+                with open(f'{ProfileInfo}/Avatar(Eliminated_on_{datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}).jfif', 'wb') as e:
+                    e.write(imgdata)
+                with open(ProfileInfo + '/Avatar.jfif', 'wb') as h:
+                    h.write(imgdata)
+                    print('头像 更新成功')
+            else:
+                print('头像 已校验,本次无需更新')
+            return 1
+
+    else:
+        with open(ProfileInfo + '/Avatar.jfif', 'wb') as e:
+            e.write(imgdata)
+        with open(f'{ProfileInfo}/Avatar(First_recorded_on_{datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}).jfif', 'wb') as g:
+            g.write(imgdata)
+        print('头像 创建成功')
     return 1
 
 #每次用qr登录之后，都在log文件夹创建txt,在login中调用，每次都会更新qr登录后的pu
