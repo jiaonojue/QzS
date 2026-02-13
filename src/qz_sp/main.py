@@ -19,7 +19,7 @@ from utils import Login,memory_Login,Invisible,basic_CreFile,cre_PersonJson,cont
 if __name__ == '__main__':
     a=0#调试参数
     if a==0:
-        othUin='237572873'#这边之后改成input
+        othUin='1737177323'#这边之后改成input
         p_Skey,myUin=memory_Login()
         if not Invisible(myUin,p_Skey):
             p_Skey, myUin = Login()
@@ -30,13 +30,18 @@ if __name__ == '__main__':
         cre_PersonJson(profile,fil_Path['ProfileInfo'])
         cre_Avatar(avatarSP(othUin), fil_Path['ProfileInfo'])
     else:
-        pass
+        othUin = '237572873'  # 这边之后改成input
+        p_Skey, myUin = memory_Login()
+        if not Invisible(myUin, p_Skey):
+            p_Skey, myUin = Login()
+            Invisible(myUin, p_Skey)
+        note = contSp(p_Skey, myUin, othUin)
 
 
 #把第一个包的数据处理好，只用最基本的md语法来写
 #有这个能力为什么要退而求其次，直接把所有数据分门别类有序保存起来，然后合并成md，md是给自己看的，改成web调用之前的分类而不是md
 #建议什么浏览数，点赞数，所有时间，时间1时间2，所有发言评论都单独创建好各自的文件，最后再组合起来
-#先别管什么md文件了，把内容拍下来了再整合上去，为了避免重复读取文件，中的的变量要留下来
+#先别管什么md文件了，把内容爬下来了再整合上去，为了避免重复读取文件，中的的变量要留下来
 
 #图片和头像要重复保存，emoji不要
 #帖子内容和帖子时间在一个txt文件，中间可能有emoji要调用，直接填地址即可

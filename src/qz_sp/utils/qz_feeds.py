@@ -73,7 +73,7 @@ def proSp(P_skey,myUin,othUin):
     return profile
 
 
-def contSp(P_skey, myUin, othUin):  # 返回的第一行是备注名，接下去全是content
+def contSp(P_skey, myUin, othUin):  # 返回的第一个是备注名，接下去全是content
     header = {
         'User-Agent': user_Agent,
         'Referer': nor_Referer,
@@ -91,14 +91,9 @@ def contSp(P_skey, myUin, othUin):  # 返回的第一行是备注名，接下去
     note=feed_Html.xpath(f'//*[@id="{fct_TimeTag[0]}"]/div[1]/div[4]/div[1]/a/text()')[0]
     thread=[i.replace("fct", "") for i in fct_TimeTag if i]
     for n in thread:
-        con=''.join(feed_Html.xpath(f'//*[@id="feed{n}"]/div[1]/text()')).replace('\u200b', '<br>')#提取的是fct_2211,con要的是feed_2241
+        # con=''.join(feed_Html.xpath(f'//*[@id="feed{n}"]/div[1]/text()')).replace('\u200b', '<br>')#提取的是fct_2211,con要的是feed_2241
+        con=feed_Html.xpath(f'//*[@id="feed{n}"]/div[1]/text()')
         print(con,'\n')
+
     print('已成功获取 动态内容')
-    return note
-
-
-
-
-# def personJson(P_skey,myUin,othUin,ProfileInfo):
-#     profile=proSp(P_skey, myUin, othUin)
-#     cre_PersonJson(profile,ProfileInfo)
+    return note#帖子内容和帖子时间在一个txt文件，中间可能有emoji要调用，直接填地址即可

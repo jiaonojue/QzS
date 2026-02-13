@@ -5,13 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正已知问题">
-      <change afterPath="$PROJECT_DIR$/src/qz_sp/utils/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/outputs/test_Name(note+12345678)/Feed/20260204/Content.md" beforeDir="false" afterPath="$PROJECT_DIR$/data/outputs/test_Name(note+12345678)/Feed/20260204/Content.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/qz_sp/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/cre_File.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/cre_File.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/login.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/login.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -55,31 +50,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
-    "JavaScript 调试.fw1.html.executor": "Run",
-    "Python.cre_File.executor": "Run",
-    "Python.invisible.executor": "Run",
-    "Python.login.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.prosp.executor": "Run",
-    "Python.qz00.executor": "Run",
-    "Python.qz_feeds.executor": "Run",
-    "Python.test00.executor": "Run",
-    "Python.testqz_feeds.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "C:/Users/jueding/Desktop/2/QZod/qzs/data/outputs/test_Name(note+12345678)/Feed/20260212",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;JavaScript 调试.fw1.html.executor&quot;: &quot;Run&quot;,
+    &quot;Python.cre_File.executor&quot;: &quot;Run&quot;,
+    &quot;Python.invisible.executor&quot;: &quot;Run&quot;,
+    &quot;Python.login.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.prosp.executor&quot;: &quot;Run&quot;,
+    &quot;Python.qz00.executor&quot;: &quot;Run&quot;,
+    &quot;Python.qz_feeds.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test00.executor&quot;: &quot;Run&quot;,
+    &quot;Python.testqz_feeds.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/jueding/Desktop/2/QZod/qzs/data/outputs/test_Name(note+12345678)/Feed/20260212&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\jueding\Desktop\2\QZod\qzs\data\outputs\test_Name(note+12345678)\Feed\20260212" />
@@ -139,7 +134,12 @@
       <workItem from="1770884719285" duration="61000" />
       <workItem from="1770884867732" duration="9000" />
       <workItem from="1770885329711" duration="5713000" />
-      <workItem from="1770891262505" duration="1385000" />
+      <workItem from="1770891262505" duration="1417000" />
+      <workItem from="1770894369919" duration="425000" />
+      <workItem from="1770894832445" duration="165000" />
+      <workItem from="1770897682684" duration="752000" />
+      <workItem from="1770965192978" duration="27000" />
+      <workItem from="1770965286806" duration="379000" />
     </task>
     <task id="LOCAL-00001" summary="1">
       <option name="closed" value="true" />
@@ -285,7 +285,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770743998947</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="修正已知问题">
+      <option name="closed" value="true" />
+      <created>1770892679531</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1770892679531</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -309,7 +317,7 @@
     <option name="LAST_COMMIT_MESSAGE" value="修正已知问题" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/QzS$main.coverage" NAME="main 覆盖结果" MODIFIED="1770889580364" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp" />
+    <SUITE FILE_PATH="coverage/QzS$main.coverage" NAME="main 覆盖结果" MODIFIED="1770897893926" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp" />
     <SUITE FILE_PATH="coverage/QzS$qz00.coverage" NAME="qz00 覆盖结果" MODIFIED="1770126568718" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
     <SUITE FILE_PATH="coverage/QzS$invisible.coverage" NAME="invisible 覆盖结果" MODIFIED="1770741221231" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp/utils" />
     <SUITE FILE_PATH="coverage/QzS$cre_File.coverage" NAME="cre_File 覆盖结果" MODIFIED="1770888027790" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp/utils" />
