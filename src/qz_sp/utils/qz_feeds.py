@@ -83,7 +83,7 @@ def contSp(P_skey, myUin, othUin):  # 返回的第一个是备注名，接下去
         'uin': 'o' + myUin
 
     }
-    url = 'https://user.qzone.qq.com/proxy/domain/ic2.qzone.qq.com/cgi-bin/feeds/feeds_html_module?i_uin=' + othUin + '&i_login_uin=' + myUin + '&MORE_FEEDS_CGI=http://ic2.s8.qzone.qq.com/cgi-bin/feeds/feeds_html_act_all'
+    url = 'https://user.qzone.qq.com/proxy/domain/ic2.qzone.qq.com/cgi-bin/feeds/feeds_html_module?i_uin=' + othUin + '&i_login_uin=' + myUin
     fir_Feeds = requests.get(url, headers=header, cookies=cookie)
     fir_Feeds.encoding = 'utf-8'  # 避免中文乱码
     feed_Html = etree.HTML(fir_Feeds.text)
@@ -97,3 +97,4 @@ def contSp(P_skey, myUin, othUin):  # 返回的第一个是备注名，接下去
 
     print('已成功获取 动态内容')
     return note#帖子内容和帖子时间在一个txt文件，中间可能有emoji要调用，直接填地址即可
+#黄钻的置顶动态多条评论会有展开选项，加载有点慢，遇见指定动态要调用另一个单独的函数（置顶动态判断放cont开头，有置顶直接爬），第一个动态是置顶在这有显示class="f-single-top"

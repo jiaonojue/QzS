@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正已知问题">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -139,7 +138,8 @@
       <workItem from="1770894832445" duration="165000" />
       <workItem from="1770897682684" duration="752000" />
       <workItem from="1770965192978" duration="27000" />
-      <workItem from="1770965286806" duration="379000" />
+      <workItem from="1770965286806" duration="3711000" />
+      <workItem from="1771133178026" duration="156000" />
     </task>
     <task id="LOCAL-00001" summary="1">
       <option name="closed" value="true" />
@@ -293,7 +293,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770892679531</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="修正已知问题">
+      <option name="closed" value="true" />
+      <created>1770965852461</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1770965852461</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -317,7 +325,7 @@
     <option name="LAST_COMMIT_MESSAGE" value="修正已知问题" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/QzS$main.coverage" NAME="main 覆盖结果" MODIFIED="1770897893926" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp" />
+    <SUITE FILE_PATH="coverage/QzS$main.coverage" NAME="main 覆盖结果" MODIFIED="1770966141608" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp" />
     <SUITE FILE_PATH="coverage/QzS$qz00.coverage" NAME="qz00 覆盖结果" MODIFIED="1770126568718" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/test" />
     <SUITE FILE_PATH="coverage/QzS$invisible.coverage" NAME="invisible 覆盖结果" MODIFIED="1770741221231" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp/utils" />
     <SUITE FILE_PATH="coverage/QzS$cre_File.coverage" NAME="cre_File 覆盖结果" MODIFIED="1770888027790" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/qz_sp/utils" />
