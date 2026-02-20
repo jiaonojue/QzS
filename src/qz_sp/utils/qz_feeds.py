@@ -5,6 +5,8 @@ import json
 from datetime import datetime
 from lxml import etree
 import requests
+import re
+import json
 
 
 def calculate_g_tk(P_skey: str) -> int:
@@ -98,4 +100,45 @@ def contSp(P_skey, myUin, othUin):  # 返回的第一个是备注名，接下去
     print('已成功获取 动态内容')
     return note#帖子内容和帖子时间在一个txt文件，中间可能有emoji要调用，直接填地址即可
 
-#黄钻的置顶动态多条评论会有展开选项，加载有点慢，遇见指定动态要调用另一个单独的函数（置顶动态判断放cont开头，有置顶直接爬），第一个动态是置顶在这有显示class="f-single-top"
+#黄钻的置顶动态多条评论会有展开选项，加载有点慢，遇见置顶动态要调用另一个单独的函数（置顶动态判断放cont开头，有置顶直接爬），第一个动态是置顶在这有显示class="f-single-top"
+#不用每次都判断，第一个包判断一下就好了,最后这个contsp要全部整合成一个新函数供main调用
+def pinnedfeedSp(P_skey, myUin, othUin):#服务器请求慢，且可能因网络问题而请求不到，需要TRY和报错 #网络不好多重试几次即可，设置超时次数为5，
+#topicId时间戳可以不要，但还是留着吧
+    pass
+
+def pinnedcommentReq(P_skey, myUin, othUin,data_Key):
+
+    header = {
+        'User-Agent': user_Agent,
+        'Referer': nor_Referer,
+    }
+    cookie = {
+        'p_skey': P_skey,
+        'uin': 'o' + myUin
+    }
+    url='https://h5.qzone.qq.com/proxy/domain/taotao.qzone.qq.com/cgi-bin/emotion_cgi_ic_getcomments?g_tk='+str(calculate_g_tk(P_skey))
+    data='topicId=_'+data_Key+'&hostUin='+othUin+'&format=fs&qzreferrer=https://qq.com'
+    pinComReq=requests.post(url, headers=header, cookies=cookie, data=data)
+    pinComJson=re.search(r'(?<=frameElement\.callback\()(.*)\);',pinComReq.text).group()[0:-2]#去除str最后两个字符
+    pinComDict=json.loads(pinComJson)
+    return pinComDict
+
+
+def pinnedcommentSp(P_skey, myUin, othUin, data_Key):
+    pinComDict = pinnedcommentReq(P_skey, myUin, othUin, data_Key)
+    t=1
+    # 失败重试：{'code': 0, 'data': {'feeds': ''}, 'message': '', 'needVerify': 0, 'subcode': 0}
+    while (not pinComDict['data']['feeds']) or (pinComDict['data']['feeds'] == ''):
+        print(f'因网络问题需尝试重新获取置顶动态,正在进行第{t}次尝试')
+        pinComDict = pinnedcommentReq(P_skey, myUin, othUin, data_Key)
+        t+=1
+    print('成功获取置顶动态')
+    pinComHtml=etree.HTML(pinComDict['data']['feeds'])
+    nameList=pinComHtml.xpath('//*[@class="comments-item bor3"]/@data-nick')
+    nameListWithImg=pinComHtml.xpath('//*[@class="comments-item bor3"]/div/div/div[contains(@class,"comments-content")]/a[.//img]')
+    idList=pinComHtml.xpath('//*[@class="comments-item bor3"]/@data-uin')
+    for i in range(len(nameListWithImg)):
+        print(etree.tostring(nameListWithImg[i], pretty_print=True))
+        print('/n')
+#样例在第50行，test扔data里去了
+#这边可以先构建字典，然后再找name里面有图片的人去更新字典

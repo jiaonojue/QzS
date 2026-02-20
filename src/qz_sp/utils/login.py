@@ -4,6 +4,8 @@ import re
 import os
 import time
 
+import matplotlib
+matplotlib.use('TkAgg')
 from matplotlib import pyplot as plt
 from src.qz_sp.config import user_Agent,qrurl,loginreferer,nor_Referer,check_Sig_Cookie,pu_Root
 from .cre_File import  cre_PU
@@ -21,7 +23,7 @@ def QR():
     qrimg=plt.imread(BytesIO(qrRequest.content))
     plt.axis('off')  # 隐藏x/y坐标轴
     plt.imshow(qrimg)
-    plt.show()  # 显示画布
+    plt.show(block=True)  # 显示画布
     ansHeader=qrRequest.headers['set-cookie']
     qrsig=str(re.search(r'(?<=qrsig=)[^;]+',ansHeader).group())
     return qrsig

@@ -11,8 +11,9 @@ def basic_CreFile(masterID,name,note=''): #这边的主人是只你要查看的�
         'Album':fil_Root+'/Album',
         'ProfileInfo': fil_Root+'/ProfileInfo',
         'Emoji': fil_Root+'/Album/emoji',
-        'AllCommen':fil_Root+'/Album/allCommen',
+        'AllComment':fil_Root+'/Album/allCommentPic',
         'AllFeedPic':fil_Root+'/Album/allFeedPic',
+        'AllCommentAvatar':fil_Root+'/Album/allCommentAvatar',
     }
     if os.path.exists(fil_Path['Root']):
         print('已成功寻址 '+name+'('+note+'+'+masterID+')')
