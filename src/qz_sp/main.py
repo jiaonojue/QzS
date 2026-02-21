@@ -34,7 +34,7 @@ if __name__ == '__main__':
         cre_PersonJson(profile,fil_Path['ProfileInfo'])
         cre_Avatar(avatarSP(othUin), fil_Path['ProfileInfo'])
     else:
-        P_skey='o2wYX8-zl00z5qD1D4iOJDjcB4ZwheZd8U5qILY6W1s_'
+        P_skey='-Zn5dmvLIjLRJZgXId5arbhVk0L3t5*MRWeSEEx5P1E_'
         myUin='2174283523'
         othUin='2241929627'
         data_Key='9b21a185e673c566ff8e0a00'

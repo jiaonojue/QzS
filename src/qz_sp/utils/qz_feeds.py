@@ -1,7 +1,6 @@
 import os.path
 import requests
 import html
-
 from src.qz_sp.config import nor_Referer,user_Agent,constellation_map,zodiacs,blood_type_map,marriage_status_map
 import json
 from datetime import datetime
@@ -155,23 +154,20 @@ def pinnedcommentSp(p_Skey, myUin, othUin, data_Key):
         print(commentorDict)
 
     for i in range(len(nameListWithImg)):
-        a=etree.tostring(nameListWithImg[i], pretty_print=True).decode('utf-8')
-        id=re.search(r'(?<="nameCard_)[^"]+',a).group()
-        b=html.unescape(a)
-        print(b)
-        print(id)
+        commentorB=etree.tostring(nameListWithImg[i], pretty_print=True).decode('utf-8')
+        #id=re.search(r'(?<="nameCard_)[^"]+',commentorB).group()#从class=content中再次获取id
+        commentorHtml=html.unescape(commentorB)
+        commentorNameEmojiUrlList=re.findall(r'(?<=src=")[^"]+',commentorHtml)
+        # print(id)
+        # print(commentorNameEmojiUrl)
+        # print('\n')
+        header = {
+            'User-Agent': user_Agent,
+            'Referer': nor_Referer,
+        }
+        for commentorNameEmojiUrl in commentorNameEmojiUrlList:
+            commentornameEmojiReq=requests.get(commentorNameEmojiUrl, headers=header)
+            print(commentornameEmojiReq.content)
+            print('\n\n')
 
-        print('\n')
 #没考虑回复一条评论，需完善
-#样例在第50行，test扔data里去了
-#这边可以先构建字典，然后再找name里面有图片的人去更新字典
-#不更新了，直接在构造md的时候替换吧，这边把名字里的emoji下载
-'''
-<a class="nickname name c_tx q_namecard" link="nameCard_2912718438" target="_blank" href="http://user.qzone.qq.com/2912718438">
-qq用户
-<img src="http://qzonestyle.gtimg.cn/qzone/em/e328127.gif" title="">
-2u39v
-<img src="http://qzonestyle.gtimg.cn/qzone/em/e328513.gif" title="">
-wq0er
-</a>
-'''
