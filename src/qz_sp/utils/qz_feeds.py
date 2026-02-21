@@ -163,9 +163,9 @@ def pinnedcommentSp(p_Skey, myUin, othUin, data_Key):
 
         print('\n')
 #没考虑回复一条评论，需完善
-
+#样例在第50行，test扔data里去了
 #这边可以先构建字典，然后再找name里面有图片的人去更新字典
-#不更新了，直接在构造md的时候替换吧，这边把名字里的emoji下载吧
+#不更新了，直接在构造md的时候替换吧，这边把名字里的emoji下载
 '''
 <a class="nickname name c_tx q_namecard" link="nameCard_2912718438" target="_blank" href="http://user.qzone.qq.com/2912718438">
 qq用户
