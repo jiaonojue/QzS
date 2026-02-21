@@ -1,5 +1,7 @@
 import os.path
 import requests
+import html
+
 from src.qz_sp.config import nor_Referer,user_Agent,constellation_map,zodiacs,blood_type_map,marriage_status_map
 import json
 from datetime import datetime
@@ -7,6 +9,8 @@ from lxml import etree
 import requests
 import re
 import json
+
+from src.qz_sp.utils import Login
 
 
 def calculate_g_tk(P_skey: str) -> int:
@@ -124,21 +128,50 @@ def pinnedcommentReq(P_skey, myUin, othUin,data_Key):
     return pinComDict
 
 
-def pinnedcommentSp(P_skey, myUin, othUin, data_Key):
-    pinComDict = pinnedcommentReq(P_skey, myUin, othUin, data_Key)
+def pinnedcommentSp(p_Skey, myUin, othUin, data_Key):
+    pinComDict = pinnedcommentReq(p_Skey, myUin, othUin, data_Key)
     t=1
+    if pinComDict['code'] == -3000:
+        print('若需获取置顶动态，请先登录')
+        p_Skey, myUin = Login()
+        pinComDict = pinnedcommentReq(p_Skey, myUin, othUin, data_Key)
+
     # 失败重试：{'code': 0, 'data': {'feeds': ''}, 'message': '', 'needVerify': 0, 'subcode': 0}
+    # while ((not pinComDict['data']['feeds']) or (pinComDict['data']['feeds'] == '')) and pinComDict['code'] != 0 and t<8:
+
     while (not pinComDict['data']['feeds']) or (pinComDict['data']['feeds'] == ''):
         print(f'因网络问题需尝试重新获取置顶动态,正在进行第{t}次尝试')
-        pinComDict = pinnedcommentReq(P_skey, myUin, othUin, data_Key)
+        pinComDict = pinnedcommentReq(p_Skey, myUin, othUin, data_Key)
         t+=1
     print('成功获取置顶动态')
     pinComHtml=etree.HTML(pinComDict['data']['feeds'])
     nameList=pinComHtml.xpath('//*[@class="comments-item bor3"]/@data-nick')
     nameListWithImg=pinComHtml.xpath('//*[@class="comments-item bor3"]/div/div/div[contains(@class,"comments-content")]/a[.//img]')
     idList=pinComHtml.xpath('//*[@class="comments-item bor3"]/@data-uin')
+    for i in range(len(nameList)):#到时候用items方法获取元组作为新字典key,val为list(time,content)
+        #头像保存时命名就是他们id，这样方便调用，所以要新写一个createavatar
+        commentorDict=dict()
+        commentorDict[idList[i]]=nameList[i]
+        print(commentorDict)
+
     for i in range(len(nameListWithImg)):
-        print(etree.tostring(nameListWithImg[i], pretty_print=True))
-        print('/n')
+        a=etree.tostring(nameListWithImg[i], pretty_print=True).decode('utf-8')
+        id=re.search(r'(?<="nameCard_)[^"]+',a).group()
+        b=html.unescape(a)
+        print(b)
+        print(id)
+
+        print('\n')
+#没考虑回复一条评论，需完善
 #样例在第50行，test扔data里去了
 #这边可以先构建字典，然后再找name里面有图片的人去更新字典
+#不更新了，直接在构造md的时候替换吧，这边把名字里的emoji下载吧
+'''
+<a class="nickname name c_tx q_namecard" link="nameCard_2912718438" target="_blank" href="http://user.qzone.qq.com/2912718438">
+qq用户
+<img src="http://qzonestyle.gtimg.cn/qzone/em/e328127.gif" title="">
+2u39v
+<img src="http://qzonestyle.gtimg.cn/qzone/em/e328513.gif" title="">
+wq0er
+</a>
+'''

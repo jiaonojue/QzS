@@ -14,6 +14,7 @@
 #二维码超时失效自动重新获取
 #备注和id适配包含emoji或者特殊符号的名字
 #单纯的相册也不要忘记爬
+#login不一直发包会登录请求失败？可尝试用matplotlib.use('TkAgg')观察
 """
 
 from utils import Login,memory_Login,Invisible,basic_CreFile,cre_PersonJson,contSp,proSp,avatarSP,cre_Avatar,pinnedcommentSp
@@ -33,7 +34,7 @@ if __name__ == '__main__':
         cre_PersonJson(profile,fil_Path['ProfileInfo'])
         cre_Avatar(avatarSP(othUin), fil_Path['ProfileInfo'])
     else:
-        P_skey='LpXcvbdN9YHzvA4YC7BC9-xdaFHIOqD4jNCRnEc4n9Y_'
+        P_skey='o2wYX8-zl00z5qD1D4iOJDjcB4ZwheZd8U5qILY6W1s_'
         myUin='2174283523'
         othUin='2241929627'
         data_Key='9b21a185e673c566ff8e0a00'

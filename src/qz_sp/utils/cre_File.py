@@ -76,3 +76,5 @@ def cre_PU(uin,p_Skey):
         f.write(f'{uin}\n{p_Skey}')
         print('PU文件 已更新')
 
+def creEmoji(url,name,):
+    pass
