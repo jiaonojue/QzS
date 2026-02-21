@@ -4,24 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正已知问题">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/cre_File.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/cre_File.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/cs.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/fw1.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/login.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/login01.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/person.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/prosp.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/qz00.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/test00.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/testqz_feeds.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/utils.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/数据分析和前端和Web可以参考我fork的仓库QQZoneMood" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/画饼.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/第一次真真正正的做网页，参考一下别人的结构呢.jpg" beforeDir="false" />
-    </list>
+    <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正已知问题" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -97,10 +80,11 @@
       <recent name="C:\Users\jueding\Desktop\2\QZod\qzs\src" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\kaminoten\project\pythonProject\QzS\src\qz_sp" />
+      <recent name="C:\kaminoten\project\pythonProject\QzS\src" />
       <recent name="C:\kaminoten\project\pythonProject\QzS\data" />
+      <recent name="C:\kaminoten\project\pythonProject\QzS\test" />
       <recent name="C:\Users\jueding\Desktop\2\QZod\qzs" />
-      <recent name="C:\Users\jueding\Desktop\2\QZod\qzs\test" />
-      <recent name="C:\Users\jueding\Desktop\2\QZod\qzs\src\qz_sp" />
     </key>
   </component>
   <component name="RunManager">
@@ -195,7 +179,7 @@
       <workItem from="1771571438278" duration="18292000" />
       <workItem from="1771600959161" duration="9449000" />
       <workItem from="1771610519769" duration="79000" />
-      <workItem from="1771635797170" duration="8522000" />
+      <workItem from="1771635797170" duration="8829000" />
     </task>
     <task id="LOCAL-00001" summary="1">
       <option name="closed" value="true" />
@@ -389,7 +373,23 @@
       <option name="project" value="LOCAL" />
       <updated>1771645396301</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="修正已知问题">
+      <option name="closed" value="true" />
+      <created>1771645578129</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1771645578129</updated>
+    </task>
+    <task id="LOCAL-00026" summary="修正已知问题">
+      <option name="closed" value="true" />
+      <created>1771645675392</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1771645675392</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
