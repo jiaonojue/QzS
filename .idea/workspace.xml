@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正已知问题">
-      <change afterPath="$PROJECT_DIR$/src/qz_sp/test/burp.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/test/test1.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/test/test1.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/qz_sp/utils/qz_feeds.py" afterDir="false" />
-    </list>
+    <list default="true" id="57cdcd67-c590-409d-9393-40aca41544cc" name="更改" comment="修正已知问题" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -185,7 +179,7 @@
       <workItem from="1771571438278" duration="18292000" />
       <workItem from="1771600959161" duration="9449000" />
       <workItem from="1771610519769" duration="79000" />
-      <workItem from="1771635797170" duration="12196000" />
+      <workItem from="1771635797170" duration="12220000" />
     </task>
     <task id="LOCAL-00001" summary="1">
       <option name="closed" value="true" />
@@ -411,7 +405,15 @@
       <option name="project" value="LOCAL" />
       <updated>1771646027324</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="修正已知问题">
+      <option name="closed" value="true" />
+      <created>1771669226300</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1771669226300</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
